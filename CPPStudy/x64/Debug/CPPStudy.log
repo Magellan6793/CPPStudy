@@ -1,7 +1,4 @@
-﻿  Battle.cpp
-C:\Projects\Visual Studio Class\CPPStudy\Battle.cpp(64,13): warning C4244: '*=': conversion from 'double' to 'int', possible loss of data
-C:\Projects\Visual Studio Class\CPPStudy\Battle.cpp(104,13): warning C4244: '*=': conversion from 'double' to 'int', possible loss of data
-  Engine.cpp
+﻿  Engine.cpp
   main.cpp
   Generating Code...
   CPPStudy.vcxproj -> C:\Projects\Visual Studio Class\CPPStudy\x64\Debug\CPPStudy.exe

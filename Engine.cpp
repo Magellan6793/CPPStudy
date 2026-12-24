@@ -94,12 +94,24 @@ void Tick()
 
 	if (Player.Location.Y == Monster.Location.Y && Player.Location.X == Monster.Location.X)
 	{
-		bRunning = false;
+		if (Battle())
+		{
+			cout << "½Â¸®!\n";
+			PressAnyKeyToContinue();
+			bRunning = true;
+		}
+		else
+		{
+			cout << "ÆÐ¹è...";
+			bRunning = false;
+		}
 	}
 }
 
 void Render()
 {
+	if (!bRunning) return;
+
 	system("cls");
 
 	for (int y = 0; y < SIZE_Y; y++)
