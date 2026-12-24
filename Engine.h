@@ -32,6 +32,8 @@ typedef struct _Character
 extern Character Player;
 extern Character Monster;
 
+extern int KillCount;
+
 extern int Key;
 extern bool bRunning;
 

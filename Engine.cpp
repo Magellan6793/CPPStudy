@@ -24,6 +24,8 @@ char MapData[10] = { ' ', '#', };
 Character Player{ 1, 1, 'P', 0, 0, 100, 30, 10, 0, 0, 0, 0 };
 Character Monster{ 8, 8, 'M', 0, 0, 0, 0, 0, 0, 0, 10, 0 };
 
+int KillCount = 0;
+
 int Key = 0;
 bool bRunning = true;
 
@@ -98,11 +100,13 @@ void Tick()
 		{
 			cout << "승리!\n";
 			PressAnyKeyToContinue();
+			KillCount++;
 			bRunning = true;
 		}
 		else
 		{
-			cout << "패배...";
+			cout << "패배...\n";
+			PressAnyKeyToContinue();
 			bRunning = false;
 		}
 	}
@@ -110,9 +114,12 @@ void Tick()
 
 void Render()
 {
-	if (!bRunning) return;
-
 	system("cls");
+
+	if (!bRunning)
+	{
+		cout << "최종 결과\n\n";
+	}
 
 	for (int y = 0; y < SIZE_Y; y++)
 	{
@@ -135,7 +142,8 @@ void Render()
 		cout << '\n';
 	}
 
-	cout << "현재 플레이어의 HP : " << Player.HP;
+	cout << "\n현재 플레이어의 HP : " << Player.HP << '\n';
+	cout << "처치한 몬스터의 수 : " << KillCount;
 }
 
 void MonsterSpawnAndInit()
