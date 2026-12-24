@@ -209,15 +209,7 @@ void MonsterSpawnAndInit()
 void PressAnyKeyToContinue()
 {
 	cout << "아무 키나 눌러 계속 진행합니다.\n";
-
-	bool bWait = true;
-	while (bWait)
-	{
-		if (_kbhit())
-		{
-			bWait = false;
-		}
-	}
+	_getch();
 }
 
 bool Battle()
