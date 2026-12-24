@@ -80,6 +80,7 @@ int main()
 		{
 			cout << "½Â¸®!\n";
 			PressAnyKeyToContinue();
+			bRunning = true;
 		}
 		else
 		{
@@ -217,15 +218,14 @@ void PressAnyKeyToContinue()
 			bWait = false;
 		}
 	}
-
-	bRunning = true;
 }
 
 bool Battle()
 {
-	system("cls");
+	cout << "\n\nÀûÀ» ¸¸³µ½À´Ï´Ù!\n";
+	PressAnyKeyToContinue();
 
-	cout << "ÀûÀ» ¸¸³µ½À´Ï´Ù!\n\n";
+	system("cls");
 	while (Player.HP > 0 && Monster.HP > 0)
 	{
 		cout << "===================================\n\n";
