@@ -262,19 +262,37 @@ void PlayerTurn()
 	Player.DamagePercent = (float)(rand() % 100) / 100.0f;
 
 	cout << "플레이어의 ";
-	if (Player.Action == 1) cout << "공격!";
-	else cout << "방어!";
+	if (Player.Action == 1)
+	{
+		cout << "공격!";
+	}
+	else
+	{
+		cout << "방어!";
+	}
 	cout << '\n';
 
 	cout << "적의 HP : " << Monster.HP << " => ";
 
 	int Damage = (int)(Player.Attack * Player.DamagePercent) + 1;
-	if (Player.Action == 2) Damage *= 0.5;
-	if (Monster.Action == 2) Damage -= Monster.Defense;
-	if (Damage < 0) Damage = 0;
+	if (Player.Action == 2)
+	{
+		Damage *= 0.5;
+	}
+	if (Monster.Action == 2)
+	{
+		Damage -= Monster.Defense;
+	}
+	if (Damage < 0)
+	{
+		Damage = 0;
+	}
 
 	Monster.HP -= Damage;
-	if (Monster.HP < 0) Monster.HP = 0;
+	if (Monster.HP < 0)
+	{
+		Monster.HP = 0;
+	}
 
 	cout << Monster.HP << "(-" << Damage << ")\n\n";
 }
@@ -284,19 +302,37 @@ void MonsterTurn()
 	Monster.DamagePercent = (float)(rand() % 100) / 100.0f;
 	
 	cout << "적의 ";
-	if (Monster.Action == 1) cout << "공격!";
-	else cout << "방어!";
+	if (Monster.Action == 1)
+	{
+		cout << "공격!";
+	}
+	else
+	{
+		cout << "방어!";
+	}
 	cout << '\n';
 
 	cout << "플레이어의 HP : " << Player.HP << " => ";
 
 	int Damage = (int)(Monster.Attack * Monster.DamagePercent) + 1;
-	if (Monster.Action == 2) Damage *= 0.5;
-	if (Player.Action == 2) Damage -= Player.Defense;
-	if (Damage < 0) Damage = 0;
+	if (Monster.Action == 2)
+	{
+		Damage *= 0.5;
+	}
+	if (Player.Action == 2)
+	{
+		Damage -= Player.Defense;
+	}
+	if (Damage < 0)
+	{
+		Damage = 0;
+	}
 
 	Player.HP -= Damage;
-	if (Player.HP < 0) Player.HP = 0;
+	if (Player.HP < 0)
+	{
+		Player.HP = 0;
+	}
 
 	cout << Player.HP << "(-" << Damage << ")\n\n";
 }
