@@ -1,2 +1,4 @@
 ﻿  main.cpp
+C:\Projects\Visual Studio Class\CPPStudy\main.cpp(272,36): warning C4244: '*=': conversion from 'double' to 'int', possible loss of data
+C:\Projects\Visual Studio Class\CPPStudy\main.cpp(294,37): warning C4244: '*=': conversion from 'double' to 'int', possible loss of data
   CPPStudy.vcxproj -> C:\Projects\Visual Studio Class\CPPStudy\x64\Debug\CPPStudy.exe
