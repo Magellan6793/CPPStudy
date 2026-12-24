@@ -21,8 +21,11 @@ int Map[SIZE_Y][SIZE_X] =
 };
 
 char MapData[10] = { ' ', '#', };
+char PlayerShape = 'P';
+char MonsterShape = 'M';
 
 int PlayerY = 1, PlayerX = 1;
+int MonsterY = 8, MonsterX = 8;
 
 void PrintMap()
 {
@@ -32,7 +35,11 @@ void PrintMap()
 		{
 			if (y == PlayerY && x == PlayerX)
 			{
-				cout << 'P';
+				cout << PlayerShape;
+			}
+			else if (y == MonsterY && x == MonsterX)
+			{
+				cout << MonsterShape;
 			}
 			else
 			{
@@ -46,37 +53,54 @@ void PrintMap()
 
 int main()
 {
+	srand((unsigned int)time(nullptr));
+
 	bool bRunning = true;
 
 	PrintMap();
 
 	while (bRunning)
 	{
-		int Key;
-		Key = _getch();
-
-		int NextY = PlayerY, NextX = PlayerX;
-		if (Key == 'W' || Key == 'w')
+		int Key = 0;
+		int NextPlayerY = PlayerY, NextPlayerX = PlayerX;
+		int NextMonsterY = MonsterY, NextMonsterX = MonsterX;
+		
+		if (_kbhit())
 		{
-			NextY--;
-		}
-		if (Key == 'S' || Key == 's')
-		{
-			NextY++;
-		}
-		if (Key == 'A' || Key == 'a')
-		{
-			NextX--;
-		}
-		if (Key == 'D' || Key == 'd')
-		{
-			NextX++;
+			Key = _getch();
+			Key = tolower(Key);
 		}
 
-		if (Map[NextY][NextX] != 1 && NextY > 0 && NextY < SIZE_Y && NextX > 0 && NextX < SIZE_X)
+		if (Key == 'w')
 		{
-			PlayerY = NextY;
-			PlayerX = NextX;
+			NextPlayerY--;
+		}
+		if (Key == 's')
+		{
+			NextPlayerY++;
+		}
+		if (Key == 'a')
+		{
+			NextPlayerX--;
+		}
+		if (Key == 'd')
+		{
+			NextPlayerX++;
+		}
+
+		if (Map[NextPlayerY][NextPlayerX] == 0 && NextPlayerY > 0 && NextPlayerY < SIZE_Y && NextPlayerX > 0 && NextPlayerX < SIZE_X)
+		{
+			PlayerY = NextPlayerY;
+			PlayerX = NextPlayerX;
+		}
+
+		NextMonsterY += (rand() % 3) - 1;
+		NextMonsterX += (rand() % 3) - 1;
+
+		if (Map[NextMonsterY][NextMonsterX] == 0 && NextMonsterY > 0 && NextMonsterY < SIZE_Y && NextMonsterX > 0 && NextMonsterX < SIZE_X)
+		{
+			MonsterY = NextMonsterY;
+			MonsterX = NextMonsterX;
 		}
 
 		system("cls");
